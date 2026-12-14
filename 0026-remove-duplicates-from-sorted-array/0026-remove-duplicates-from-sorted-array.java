@@ -9,9 +9,14 @@ class Solution {
             {
                 i++;
                 nums[i]=nums[j];
+                j++;
+            }
+            else{
+                j++;
+
             }
             
-            j++;
+            
             
         }
         return i+1;
