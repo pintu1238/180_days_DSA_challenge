@@ -1,28 +1,26 @@
 class Solution {
 public:
     int majorityElement(vector<int>& nums) {
-        int n=nums.size();
-        int count=0;
+        int n = nums.size();
 
-        int majority=NULL;
-        for(int i=0; i<n; i++)
-        {
-            if(count==0){
-                count=1;
-                majority=nums[i];
+        int maj = 0;
+        int ele = 0;
+
+        for(int i = 0; i < n; i++) {
+
+            if(maj == 0) {
+                ele = nums[i];
             }
-            else if(nums[i]==majority)
-            {
-                count++;
+
+            if(nums[i] == ele) {
+                maj++;
             }
             else {
-                count--;
+                maj--;
             }
         }
-        return majority;
+
+        return ele;
+        
     }
 };
-
-// Synced seamlessly with LeetHub Pro
-// Pro features: https://bit.ly/leethubpro | Free version: https://bit.ly/leethubv4
-// Get it here: https://chromewebstore.google.com/detail/bcilpkkbokcopmabingnndookdogmbna
